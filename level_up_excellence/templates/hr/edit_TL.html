@@ -1,0 +1,74 @@
+{% extends 'hr/hrindex.html' %}
+{% block body %}
+
+<body>
+<form action="/edit_TLcode" method="post" enctype="multipart/form-data" name="form1" id="form1">
+  <table width="328" border="1"class="table table-dark">
+    <tr>
+      <td align="center">First Name </td>
+      <td ><label>
+        <input type="text" name="textfield" value="{{ val.firstname }}"required pattern="[A-Z a-z.]{3,25}" CLASS="form-control"/>
+      </label></td>
+    </tr>
+    <tr>
+      <td align="center">Last Name </td>
+      <td><label>
+        <input type="text" name="textfield2"  value="{{ val.lastname }}"required pattern="[A-Z a-z.]{3,25}" CLASS="form-control"/>
+      </label></td>
+    </tr>
+    <tr>
+      <td align="center">Gender</td>
+      <td><label>
+        <input name="radiobutton" type="radio" value="male" {% if val.gender == "male" %}checked{% endif %}required />
+      Male 
+      <input name="radiobutton" type="radio" value="female"  {% if val.gender == "female" %}checked{% endif %}required/>
+      Female</label></td>
+    </tr>
+    <tr>
+      <td align="center">Place</td>
+      <td><label>
+        <input type="text" name="textfield3" value="{{ val.place }}" required pattern="[A-Z a-z.]{3,25}" CLASS="form-control"/>
+      </label></td>
+    </tr>
+    <tr>
+      <td align="center">Post</td>
+      <td><label>
+        <input type="text" name="textfield4"value="{{ val.post }}" required pattern="[A-Z a-z.]{3,25}" CLASS="form-control"/>
+      </label></td>
+    </tr>
+    <tr>
+      <td align="center">Pin</td>
+      <td><label>
+        <input type="text" name="textfield5"value="{{ val.pin }} "required pattern="[0-9]{6}" CLASS="form-control"/>
+      </label></td>
+    </tr>
+    <tr>
+      <td align="center">Phone No </td>
+      <td><label>
+        <input type="text" name="textfield6"value="{{ val.phone }}"required pattern="[6789][0-9]{9}"CLASS="form-control"/>
+      </label></td>
+    </tr>
+    <tr>
+      <td align="center">E-mail</td>
+      <td><label>
+        <input type="email" name="textfield7"value="{{ val.email }}" required CLASS="form-control"/>
+      </label></td>
+    </tr>
+    <tr>
+      <td align="center">Image</td>
+      <td><label>
+          <img src="{{ val.photo.url }}" width="100dp" height="100dp" />
+        <input type="file" name="file" CLASS="form-control"/>
+      </label></td>
+    </tr>
+    <tr align="center">
+      <td colspan="2"><label>
+        <div align="center">
+          <input type="submit" name="Submit" value="edit"class="btn btn-outline-warning" CLASS="form-control"/>
+          </div>
+      </label></td>
+    </tr>
+  </table>
+</form>
+</body>
+{% endblock %}

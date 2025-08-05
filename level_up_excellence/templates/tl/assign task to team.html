@@ -1,0 +1,35 @@
+{% extends 'tl/tlindex.html' %}
+{% block body %}
+
+<body>
+<form name="form1" method="post" action=""#about>
+  <table width="649" height="200" border="1"class="table table-dark">
+    <tr>
+      <td width="144"><label>
+          <div align="center"><font color="#00ffff">Work</font></div>
+      </label></td>
+      <td width="144"><label>
+          <div align="center"><font color="#00ffff">Task</font></div>
+      </label></td>
+        <td width="160"><font color="#00ffff">Member</font></td>
+        <td width="169"><font color="#00ffff">Date</font></td>
+        <td width="148"><font color="#00ffff">Status</font></td>
+        <td><font color="#00ffff">Report</font></td>
+    </tr>
+      {% for i in val  %}
+    <tr>
+      <td height="78">&nbsp;{{ i.ASSIGNTL.WORK.work }}</td>
+      <td height="78">&nbsp;{{ i.work }}</td>
+      <td>{{ i.TEAMEMBER.firstname }}</td>
+      <td>{{ i.date }}</td>
+      <td>{{ i.status }}</td>
+    <td>{% if i.report == 'pending' %}<a href="/update_report_tlp/{{ i.id }}#about"> Report</a> {% else %} {{ i.report }} {% endif %} </td>
+    </tr>
+       {% endfor %}
+    <tr>
+      <td height="56" colspan="5"><div align="center"><a href="/add_assin_tsk_tem#about"class="btn btn-outline-success">Add New</a></div></td><td></td>
+    </tr>
+  </table>
+</form>
+</body>
+{% endblock %}

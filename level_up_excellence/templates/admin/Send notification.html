@@ -1,0 +1,32 @@
+{% extends 'admin/index.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="">
+  <table width="451" height="82" border="1"class="table table-dark">
+    <tr>
+      <td height="37"><font color="#00ffff">Notification</td>
+      <td><font color="#00ffff">Date</td>
+      <td>&nbsp;</td>
+    </tr>
+       {% for i in val  %}
+    <tr>
+      <td height="37">{{ i.notification}}</td>
+      <td>{{ i.date }}</td>
+        <td><div align="center"><a href="delete_noti/{{ i.id }}#about"class="btn btn-outline-danger"">Delete</a></div></td>
+       {% endfor %}
+        <tr ><td colspan="3">
+            <div align="center"><a href="/snd_notification#about"class="btn btn-outline-success"> send new notifcation</a>
+            </div></td>
+        </tr>
+
+{#    </tr>#}
+{#        <tr><td colspan="3"><center>#}
+{#               <a href="/snd_notification"> send new notifcation</a></tr></center>#}
+{#           </td>#}
+{#           <tr>#}
+
+  </table>
+</form>
+</body>
+{% endblock %}

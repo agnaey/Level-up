@@ -1,0 +1,34 @@
+{% extends 'admin/index.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="/dropdown_wrk_stat#about">
+  <table width="242" height="133" border="1" class="table table-dark">
+    <tr>
+      <td height="36" colspan="3"><font color="#00ffff">HR
+        <label>
+        <select name="select">
+            {% for i in val %}
+                <option value="{{ i.id }}" {% if i.id == wrk %}selected{% endif %}> {{ i.first_name }}{{ i.last_name }}</option>
+            {% endfor %}
+        </select>
+        <input type="submit" name="a" value="Search"class="btn btn-outline-primary"#about />
+      </label></td>
+    </tr>
+      <tr>
+          <td height="25"><font color="#00ffff">Work</font></td>
+          <td><font color="#00ffff">Date</font></td>
+          <td><font color="#00ffff">Status</font></td>
+    </tr>
+      {% for i in val1  %}
+
+    <tr>
+      <td>{{ i.work }}</td>
+      <td>{{ i.date }}</td>
+      <td>{{ i.status }}</td>
+    </tr>
+       {% endfor %}
+  </table>
+</form>
+</body>
+{% endblock %}

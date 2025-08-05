@@ -1,0 +1,29 @@
+{% extends 'tl/tlindex.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="/add_rept_code#about" enctype="multipart/form-data">
+  <table width="50" height="50" border="1"class="table table-dark">
+    <tr>
+      <td align="center" width="25">work
+
+
+        <select name="select" required class="form-control">
+            {% for i in val %}
+                <option value="{{ i.id }}">{{ i.work }}</option>
+            {% endfor %}
+        </select>
+        </td></tr>
+        <tr><td align="center" width="25">
+        Report
+            <input type="file" name="textfield" required class="form-control"></td>
+            <tr><td align="center" width="25">
+
+       <input type="submit" name="Submit2" value="Add"class="btn btn-outline-success"/>
+        </td>
+    </tr>
+    </tr>
+  </table>
+</form>
+</body>
+{% endblock %} }

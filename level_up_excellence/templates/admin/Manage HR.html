@@ -1,0 +1,42 @@
+{% extends 'admin/index.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="/search_hr#about">
+<table width="524" height="191" border="1" class="table table-dark">
+  <tr>
+      <td height="34" colspan="6"><font color="#00ffff">Name</font>
+      <label>
+      <input type="text" name="textfield" />
+      <input type="submit" name="Submit" value="Search" class="btn btn-outline-primary" #about required />
+      </label></td>
+  </tr>
+  <tr>
+    <td width="85" height="34"><div align="center"><font color="#00ffff">Name</div></td>
+      <td width="85"><font color="#00ffff">Gender</font></td>
+      <td width="85"><font color="#00ffff">Address</font></td>
+      <td width="81"><font color="#00ffff">Phone</font></td>
+      <td width="77"><font color="#00ffff">Email</font></td>
+    <td width="71">&nbsp;</td>
+  </tr>
+    {% for i in val  %}
+  <tr>
+      <td height="82">{{ i.first_name }} {{ i.last_name }}
+          <img src="{{ i.profile.url }}" width="100dp" height="100dp" alt="error"/><br></td>
+    <td>{{ i.gender}}</td>
+    <td>{{ i.place }},{{ i.post }},{{ i.pin }}</td>
+    <td>{{ i.phone }}</td>
+    <td>{{ i.email }}</td>
+    <td><p><a href="edit_hr/{{ i.id }}#about" class="btn btn-outline-warning">Edit</a></p>
+      <p><a href="delete_hr/{{ i.id }}#about" class="btn btn-outline-danger">Delete</a></p></td>
+  </tr>
+    {% endfor %}
+  <tr align="center">
+    <td height="29" colspan="6"><label>
+      <div align="center"><a href="add_hr_t2#about" class="btn btn-outline-success">ADD NEW</a>        </div>
+    </label></td>
+    </tr>
+</table>
+</form>
+</body>
+{% endblock %}

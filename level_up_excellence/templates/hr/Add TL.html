@@ -1,0 +1,85 @@
+{% extends 'hr/hrindex.html' %}
+{% block body %}
+
+<body>
+<form action="addtlcode#about" method="post" enctype="multipart/form-data" name="form1" id="form1">
+  <table width="328" border="1"class="table table-dark">
+    <tr >
+      <td align="center">First Name </td>
+      <td><label>
+        <input type="text" name="textfield"pattern="[A-Z a-z.]{3,25}" CLASS="form-control"/>
+      </label></td>
+    </tr>
+    <tr>
+      <td align="center">Last Name </td>
+      <td><label>
+        <input type="text" name="textfield2"pattern="[A-Z a-z.]{3,25}" CLASS="form-control" />
+      </label></td>
+    </tr>
+    <tr>
+      <td align="center">Gender</td>
+      <td><label>
+        <input name="radiobutton" type="radio" value="male"required />
+      Male 
+      <input name="radiobutton" type="radio" value="female"required />
+      Female</label></td>
+    </tr>
+    <tr>
+      <td align="center">Place</td>
+      <td><label>
+        <input type="text" name="textfield3" pattern="[A-Z a-z.]{3,25}"CLASS="form-control"/>
+      </label></td>
+    </tr>
+    <tr>
+      <td align="center">Post</td>
+      <td><label>
+        <input type="text" name="textfield4" pattern="[A-Z a-z.]{3,25}"CLASS="form-control"/>
+      </label></td>
+    </tr>
+    <tr>
+      <td align="center">Pin</td>
+      <td><label>
+        <input type="text" name="textfield5" required pattern="[0-9]{6}"CLASS="form-control"/>
+      </label></td>
+    </tr>
+    <tr>
+      <td align="center">Phone No </td>
+      <td><label>
+        <input type="text" name="textfield6"required pattern="[6789][0-9]{9}" CLASS="form-control"/>
+      </label></td>
+    </tr>
+    <tr>
+      <td align="center">E-mail</td>
+      <td><label>
+        <input type="email" name="textfield7"required CLASS="form-control"/>
+      </label></td>
+    </tr>
+    <tr>
+      <td align="center">Image</td>
+      <td><label>
+        <input type="file" name="file"CLASS="form-control" />
+      </label></td>
+    </tr>
+    <tr>
+      <td align="center">Username</td>
+      <td><label>
+        <input type="text" name="textfield8"pattern="[A-Z a-z.]{3,25}"CLASS="form-control" />
+      </label></td>
+    </tr>
+    <tr>
+      <td align="center">Password</td>
+      <td><label>
+        <input type="password" name="textfield9" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters" required CLASS="form-control"/>
+      </label></td>
+    </tr>
+    <tr>
+      <td colspan="2"align="center"><label>
+        <div align="center">
+          <input type="submit" name="Submit" value="add"class="btn btn-outline-success" #about/>
+          </div>
+      </label></td>
+    </tr>
+  </table>
+</form>
+</body>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'hr/hrindex.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="add_tl#about">
+  <table width="544" height="159" border="1"class="table table-dark">
+    <tr>
+        <td width="38" height="37"><font color="#00ffff">no</font></td>
+        <td width="59"><div align="center"><font color="#00ffff">Name</font></div></td>
+        <td width="65"><div align="center"><font color="#00ffff">Gender</font></div></td>
+        <td width="101"><div align="center"><font color="#00ffff">Address</font></div></td>
+        <td width="91"><div align="center"><font color="#00ffff">Phone No </font></div></td>
+        <td width="68"><div align="center"><font color="#00ffff">E-mail</font></div></td>
+        <td width="68"><div align="center"><font color="#00ffff">Photo</font></div></td>
+        <td></td>
+      <td width="76">&nbsp;</td>
+    </tr>
+       {% for i in val  %}
+
+    <tr>
+        <td>{{ forloop.counter}}</td>
+      <td>{{ i.firstname}} {{i.lastname}}</td>
+      <td>{{i.gender}}</td>
+      <td>&nbsp;{{ i.place }},{{ i.post }},{{ i.pin }}</td>
+      <td> {{ i.phone }}</td>
+      <td>&nbsp;{{ i.email}}</td>
+        <td> <img src="{{ i.photo.url }}" width="100dp" height="100dp" alt="error"/><br></td>
+
+      <td><div align="center"><a href="/edit_TL/{{ i.id }}"class="btn btn-outline-warning"#about>Edit</a></div><br>
+      <p align="center"><a href="delete_tl/{{ i.id }}"class="btn btn-outline-danger"#about>Delete</a></p></td>
+    </tr>
+        {% endfor %}
+    <tr>
+      <td colspan="8" align="center"><label>
+        <div align="center">
+          <input type="submit" name="Submit" value="Add New" class="btn btn-outline-success"#about/>
+          </div>
+      </label></td>
+    </tr>
+  </table>
+</form>
+</body>
+{% endblock %}

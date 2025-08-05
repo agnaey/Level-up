@@ -1,0 +1,37 @@
+{% extends 'hr/hrindex.html' %}
+{% block body %}
+<body>
+<form id="form1" name="form1" method="post" action="dropdown_vew_rpt#about">
+  <table width="380" height="162" border="1"class="table table-dark">
+    <tr>
+      <td height="39" colspan="5"><font color="#00ffff">Team Leader
+        <label>
+        <select name="select">
+            {% for i in val1 %}
+            <option value="{{ i.id }}">{{ i.firstname}}</option>
+            {% endfor %}
+        </select>
+        <input type="submit" name="Submit" value="Search" class="btn btn-outline-primary" required />
+      </label></td>
+    </tr>
+    <tr>
+        <td width="145" height="40"><div align="center"><font color="#00ffff">Team Leader</font> </div></td>
+        <td width="64"><div align="center"><font color="#00ffff">Work</font></div></td>
+        <td width="74"><div align="center"><font color="#00ffff">Report</font></div></td>
+        <td width="69"><div align="center"><font color="#00ffff">Date</font></div></td>
+        <td></td>
+    </tr>
+       {% for i in val  %}
+
+    <tr>
+      <td>{{ i.TEAMLEADER.firstname}} {{i.TEAMLEADER.lastname}}</td>
+      <td>&nbsp;{{ i.WORK.work }}</td>
+      <td>&nbsp;{{ i.report }}</td>
+      <td>{{ i.date }}</td>
+    <td><a href="/add_fbk_tl/{{ i.id }}#about"class="btn btn-outline-success">send feedback</a> </td>
+    </tr>
+      {% endfor %}
+  </table>
+</form>
+</body>
+{% endblock %}

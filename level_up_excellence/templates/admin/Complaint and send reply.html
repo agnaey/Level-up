@@ -1,0 +1,30 @@
+{% extends 'admin/index.html' %}
+{% block body %}
+<body>
+<form id="form1" name="form1" method="post" action="">
+  <table width="301" height="135" border="1" class="table table-dark">
+    <tr>
+      <td colspan="4">Date
+        <label>
+        <input type="date" name="textfield" />
+        <input type="submit" name="Submit" value="Search" #about required/>
+      </label></td>
+    </tr>
+    <tr>
+      <td width="125"><div align="center">Username</div></td>
+      <td width="59"><div align="center">Complaint</div></td>
+      <td width="59"><div align="center">Date</div></td>
+      <td width="59"></td>
+    </tr>
+      {% for i in val  %}
+    <tr>
+      <td>{{ i.username}}</td>
+      <td>{{ i.complaint}}</td>
+      <td>{{ i.date}}</td>
+      <td><div align="center"><a href="#" >Reply</a></div></td>
+    </tr>
+      {% endfor %}
+  </table>
+</form>
+</body>
+{% endblock %}

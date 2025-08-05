@@ -1,0 +1,31 @@
+{% extends 'tl/tlindex.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="search_Vew_dubt_tl#about">
+  <table width="424" height="142" border="1"class="table table-dark">
+    <tr>
+        <td height="36" colspan="4"><font color="#00ffff">Name</font>
+        <label>
+        <input type="text" name="textfield" />
+        <input type="submit" name="Submit" value="Search" class="btn btn-outline-primary"/>
+      </label></td>
+    </tr>
+    <tr>
+        <td width="188" height="38"><font color="#00ffff">Staff Name</font> </td>
+        <td width="102"><font color="#00ffff">Doubt</font></td>
+        <td width="62"><font color="#00ffff">Date</font></td>
+        <td width="44"><font color="#00ffff">Reply</font></td>
+    </tr>
+      {% for i in val  %}
+    <tr>
+      <td>{{ i.TEAMEMBER.firstname }} {{ i.TEAMEMBER.lastname }}</td>
+      <td>{{ i.doubts }}</td>
+      <td>&nbsp;{{ i.date }}</td>
+      <td>{% if i.reply == 'pending' %}<a href="/snd_rpy_tl/{{ i.id }}#about"class="btn btn-outline-success">Reply</a>{% else %}{{ i.reply }}{% endif %}</td>
+    </tr>
+      {% endfor %}
+  </table>
+</form>
+</body>
+{% endblock %}

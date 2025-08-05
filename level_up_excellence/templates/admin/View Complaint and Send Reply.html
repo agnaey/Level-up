@@ -1,0 +1,40 @@
+{% extends 'admin/index.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="/complaint_search#about">
+<table width="438" height="108" border="1" class="table table-dark">
+  <tr>
+      <td colspan="4"><font color="#00ffff">Date</font>
+      
+        <label>
+          <input type="date" name="textfield" value="{{ date }}" required/>
+        </label>
+          <label>
+          <input type="submit" name="Submit" value="Search"class="btn btn-outline-primary"#about />
+      </label></td>
+  </tr>
+
+  <tr>
+      <td><font color="#00ffff">Name</font></td>
+      <td><font color="#00ffff">Complaint</font></td>
+      <td><font color="#00ffff">Date</font></td>
+      <td><div align="center"><font color="#00ffff">Reply</font></div></td>
+  </tr>
+    {% for i in val  %}
+  <tr>
+  <td>{{ i.TEAMEMBER.firstname }} {{ i.TEAMEMBER.lastname }}</td>
+    <td>{{i.complaints}}</td>
+    <td>{{i.date}}</td>
+
+      <td>{% if i.reply == 'pending' %}
+    <div align="center"><a href="sendreplay/{{i.id}}#about" class="btn btn-outline-success">Reply</a></div></td>
+  {% else %}{{ i.reply }}
+      {% endif %}
+  </tr>
+    {% endfor %}
+</table>
+
+</form>
+</body>
+{% endblock %}

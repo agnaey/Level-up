@@ -1,0 +1,20 @@
+{% extends 'admin/index.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="/Vew_comp_snd_rplycode#about">
+  <table width="274" height="127" border="1"class="table table-dark">
+    <tr>
+        <td><font color="#00ffff">Reply</font></td>
+        <td>
+        <label >
+        <input type="text" name="textfield"pattern="[A-Z a-z.]{3,25}" />
+        <br />
+        <br />
+        <center><input type="submit" name="Submit" value="Send"#about class="btn btn-outline-success"/></center>
+      </label></td>
+    </tr>
+  </table>
+</form>
+</body>
+{% endblock %}

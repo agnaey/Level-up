@@ -1,0 +1,23 @@
+{% extends 'tl/tlindex.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="/snd_snd_rpy_tl#about">
+  <table width="285" height="75" border="1"class="table table-dark">
+    <tr>
+      <td height="32"><div align="center">Reply</div></td>
+      <td><label>
+        <input type="text" name="textfield" required CLASS="form-control" />
+      </label></td>
+    </tr>
+    <tr>
+      <td height="35" colspan="2" align="center"><label>
+        <div align="center">
+          <input type="submit" name="Submit" value="Send"class="btn btn-outline-success" />
+          </div>
+      </label></td>
+    </tr>
+  </table>
+</form>
+</body>
+{% endblock %}

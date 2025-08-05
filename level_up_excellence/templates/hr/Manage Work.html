@@ -1,0 +1,46 @@
+{% extends 'hr/hrindex.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="/search_wrk#about">
+
+<table width="532" height="195" border="1"class="table table-dark">
+  <tr>
+    <td height="38" colspan="6"><font color="#00ffff">Name
+      <label>
+      <input type="text" name="textfield" />
+      <input type="submit" name="Submit" value="Search" class="btn btn-outline-primary" required/>
+      </label></td>
+  </tr>
+  <tr>
+      <td width="79" height="38"><font color="#00ffff">no</font></td>
+      <td ><font color="#00ffff">name</font></td>
+      <td ><font color="#00ffff">work</font></td>
+      <td ><font color="#00ffff">Date</font></td>
+      <td ><font color="#00ffff">Status</font></td>
+      <td></td>
+  </tr>
+     {% for i in val  %}
+
+  <tr>
+    <td >&nbsp;{{ forloop.counter }}</td>
+    <td>&nbsp;{{ i.TEAMLEADER.firstname}} {{i.TEAMLEADER.lastname}}</td>
+    <td>&nbsp;{{i.WORK.work}}</td>
+    <td>{{ i.WORK.date }}</td>
+    <td>{{ i.WORK.status }}</td>
+
+    <td><div align="center"><a href="/edit_mang_wrk/{{ i.id }}#about" class="btn btn-outline-warning">Edit</a></div><br>
+      <p align="center"><a href="mang_wrk_dele/{{ i.id }}#about"class="btn btn-outline-danger">Delete</a></p></td>
+    </tr>
+    {% endfor %}
+  <tr>
+    <td height="39" colspan="6" align="center"><label>
+      <div align="center">
+          <p align="center"><a href="add_wrk#about"class="btn btn-outline-success">Add</a></p></td>
+      </div>
+    </label></td>
+    </tr>
+</table>
+</form>
+</body>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'hr/hrindex.html' %}
+{% block body %}
+<body>
+<form id="form1" name="form1" method="post" action="/noti_search#about">
+  <table width="280" height="119" border="1"class="table table-dark">
+    <tr>
+      <td colspan="2">Date
+        <label>
+        <input type="date" name="textfield" value="{{ date }}" required />
+        <input type="submit" name="Submit" value="Search" class="btn btn-outline-primary"/>
+      </label></td>
+    </tr>
+    <tr>
+        <td><font color="#00ffff">Notification</font></td>
+        <td><font color="#00ffff">Date</font></td>
+    </tr>
+       {% for i in val  %}
+    <tr>
+      <td>&nbsp;{{ i.notification }}</td>
+      <td>&nbsp;{{ i.date }}</td>
+
+    </tr>
+      {% endfor %}
+  </table>
+</form>
+</body>
+{% endblock %}

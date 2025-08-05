@@ -1,0 +1,30 @@
+{% extends 'tl/tlindex.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="search_updat_wrk_stats#about">
+  <table width="385" height="165" border="1"class="table table-dark">
+    <tr>
+        <td height="35" colspan="3"><font color="#00ffff">Date</font>
+        <label>
+        <input type="date" name="textfield" value="{{ date }}" required/>
+        <input type="submit" name="Submit" value="Search"class="btn btn-outline-primary"#about required />
+      </label></td>
+    </tr>
+    <tr>
+        <td width="138" height="30"><font color="#00ffff">Work</font></td>
+        <td width="114"><font color="#00ffff">Date</font></td>
+      <td width="61">&nbsp;</td>
+    </tr>
+      {% for i in val  %}
+    <tr>
+      <td>&nbsp;{{ i.work}}</td>
+      <td>{{ i.date }}&nbsp;</td>
+      <td><p><a href="updat_stats/{{ i.id }}#about"class="btn btn-outline-success">Update status </a></p>
+      </td>
+    </tr>
+      {% endfor %}
+  </table>
+</form>
+</body>
+{% endblock %}

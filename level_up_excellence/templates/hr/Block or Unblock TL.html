@@ -1,0 +1,36 @@
+{% extends 'hr/hrindex.html' %}
+{% block body %}
+<body><form id="form1" name="form1" method="post" action="search_blok_unblok_tl#about">
+
+<table width="508" height="157" border="1"class="table table-dark">
+  <tr>
+    <td height="38" colspan="6"><font color="#00ffff">Name
+      <label>
+      <input type="text" name="textfield" />
+      <input type="submit" name="Submit" value="Search"class="btn btn-outline-primary" required/>
+      </label></td>
+  </tr>
+  <tr>
+      <td width="79" height="38"><div align="center"><font color="#00ffff">Name</font></div></td>
+      <td width="94"><div align="center"><font color="#00ffff">Gender</font></div></td>
+      <td width="107"><div align="center"><font color="#00ffff">Address</font></div></td>
+      <td width="72"><div align="center"><font color="#00ffff">Email</font></div></td>
+      <td width="53"><div align="center"><font color="#00ffff">Phone</font></div></td>
+    <td width="63">&nbsp;</td>
+  </tr>
+    {% for i in val  %}
+  <tr>
+    <td>{{ i.firstname}} {{i.lastname}}</td>
+    <td>{{ i.gender }}</td>
+    <td>&nbsp;{{ i.place }},{{ i.post }},{{ i.pin }}</td>
+    <td>{{ i.email }}</td>
+    <td>&nbsp;{{ i.phone }}</td>
+    <td>{% if i.LOGIN.type == "tl" %}<p align="center"><a href="blok_tl/{{ i.LOGIN.id }}"class="btn btn-outline-danger"#about>Block</a></p>
+      {% else %}<p align="center"><a href="unblok_tl/{{ i.LOGIN.id }}"class="btn btn-outline-success"#about>Unblock</a></p>{% endif %}</td>
+  </tr>
+     {% endfor %}
+</table>
+</form>
+</body>
+{% endblock %}
+

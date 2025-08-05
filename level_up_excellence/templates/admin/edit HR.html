@@ -1,0 +1,79 @@
+{% extends 'admin/index.html' %}
+{% block body %}
+<body>
+<form id="form1" name="form1" method="post" action="/edit_hr_code#about" enctype="multipart/form-data">
+  <table width="348" border="1" class="table table-dark">
+    <tr>
+      <td width="79"><div align="center">First Name </div></td>
+      <td width="253"><label>
+        <input type="text" name="textfield" value="{{ hr_obj.first_name }}" pattern="[A-Z a-z.]{3,25}"CLASS="form-control"/>
+      </label></td>
+    </tr>
+    <tr>
+      <td><div align="center">Last Name </div></td>
+      <td><label>
+        <input type="text" name="textfield2"value="{{ hr_obj.last_name }}"pattern="[A-Z a-z.]{3,25}"CLASS="form-control" />
+      </label></td>
+    </tr>
+    <tr>
+      <td><div align="center">Image</div></td>
+      <td><label>
+        <input type="file" name="textfield3"CLASS="form-control" />
+        <img src="{{ hr_obj.profile.url }}" width="100" height="100">
+      </label></td>
+    </tr>
+    <tr>
+      <td><div align="center">Gender</div></td>
+      <td><label>
+        
+        <div align="center">
+          <input name="radiobutton" type="radio" value="male" checked required/>
+          Male
+          <input name="radiobutton" type="radio" value="female" required/>
+          Female</div>
+      </label></td>
+    </tr>
+    <tr>
+      <td><div align="center">Place</div></td>
+      <td><label>
+        <input type="text" name="textfield4" value="{{ hr_obj.place }}" pattern="[A-Z a-z.]{3,25}"CLASS="form-control"/>
+      </label></td>
+    </tr>
+    <tr>
+      <td><div align="center">Post</div></td>
+      <td><label>
+        <input type="text" name="textfield5"value="{{ hr_obj.post }}" pattern="[A-Z a-z.]{3,25}"CLASS="form-control" />
+      </label></td>
+    </tr>
+    <tr>
+      <td><div align="center">Pin</div></td>
+      <td><label>
+        <input type="text" name="textfield6"value="{{ hr_obj.pin }}" required pattern="[0-9]{6}"CLASS="form-control"/>
+      </label></td>
+    </tr>
+    <tr>
+      <td><div align="center">Phone
+      </div></td>
+      <td><label>
+        <input type="text" name="textfield7"value="{{ hr_obj.phone }}"required pattern="[6789][0-9]{9}" CLASS="form-control"/>
+      </label></td>
+    </tr>
+    <tr>
+      <td align="center">Email</td>
+      <td><label>
+        <input type="email" name="textfield8"value="{{ hr_obj.email }}"required  CLASS="form-control"/>
+      </label></td>
+    </tr>
+
+
+    <tr>
+      <td colspan="2" align="center"><label>
+        <div align="center">
+          <input type="submit" name="Submit2" value="Edit" class="btn btn-outline-success" />
+          </div>
+      </label></td>
+    </tr>
+  </table>
+</form>
+</body>
+{% endblock %}

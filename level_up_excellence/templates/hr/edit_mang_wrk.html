@@ -1,0 +1,37 @@
+{% extends 'hr/hrindex.html' %}
+{% block body %}
+<body>
+<form id="form1" name="form1" method="post" action="/edit_mang_wrk_code#about">
+  <table width="337" height="220" border="1"class="table table-dark">
+    <tr>
+      <td width="72" height="39"><div align="center">Team leader</div></td>
+      <td width="199"><label>
+        <select name="select">{% for i in val %}
+            <option value="{{ i.id }}">{{ i.firstname }}{{ i.lastname }}</option>{% endfor %}
+        </select>
+      </label></td>
+    </tr>
+      <tr>
+      <td height="43"><div align="center">work </div></td>
+      <td><label>
+        <input type="text" name="textfield" value="{{ hr_obj.WORK.work }}"CLASS="form-control"/>
+      </label></td>
+    </tr>
+  <tr>
+      <td height="39"><div align="center">details</div></td>
+      <td><label>
+        <textarea name="textarea"CLASS="form-control">{{ hr_obj.WORK.details  }}</textarea>
+      </label></td>
+    </tr>
+
+     <tr>
+      <td height="36" colspan="2"align="center"><label>
+        <div align="center">
+          <input type="submit" name="Submit" value="edit"class="btn btn-outline-warning" />
+          </div>
+      </label></td>
+    </tr>
+  </table>
+</form>
+</body>
+{% endblock %}

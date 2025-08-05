@@ -1,0 +1,31 @@
+{% extends 'tl/tlindex.html' %}
+{% block body %}
+<body>
+<form id="form1" name="form1" method="post" action="">
+<table width="438" height="108" border="1"class="table table-dark">
+  <tr>
+    <td colspan="4">Name
+      
+        <label>
+          <input type="text" name="textfield" />
+        </label>
+          <label>
+          <input type="submit" name="Submit" value="Search" class="btn btn-secondary"required/>
+      </label></td>
+  </tr>
+  <tr>
+    <td><div align="center">Name</div></td>
+    <td><div align="center">Complaint</div></td>
+    <td><div align="center">Date</div></td>
+    <td><div align="center">Reply</div></td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td><div align="center"><a href="#"class="btn btn-secondary">Reply</a></div></td>
+  </tr>
+</table>
+</form>
+</body>
+{% endblock %}

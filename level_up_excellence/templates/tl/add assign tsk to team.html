@@ -1,0 +1,49 @@
+{% extends 'tl/tlindex.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="/add_assin_tsk_temcode#about">
+  <label></label> 
+
+  <table width="457" height="188" border="1" class="table table-dark">
+    <tr>
+        <td>Last Date :</td>
+       <td>
+           <input type="date" name="textfield"value="{{ date }}" required /></td>
+    </tr>
+  <tr>
+        <td>Work:</td>
+  <td>
+        <select name="select" required>
+            {% for i in val %}
+                <option value="{{ i.id }}">{{ i.work }}</option>
+            {% endfor %}
+        </select>
+  </td>
+  </tr>
+  <tr>
+      <td>TM:</td>
+       <td>
+        <select name="select2" required>
+            {% for i in val1 %}
+                <option value="{{ i.id }}">{{ i.firstname }} {{ i.lastname }}</option>
+            {% endfor %}
+        </select>
+
+       </td>
+  </tr>
+  <tr>
+      <td>task</td>
+      <td><input type="text" name="text"></td>
+  </tr>
+     <tr>
+         <td colspan="2"><div align="center">
+          <input type="submit" name="Submit" value="Save"class="btn btn-outline-success" />
+        </div></td>
+     </tr>
+
+
+  </table>
+</form>
+</body>
+{% endblock %}

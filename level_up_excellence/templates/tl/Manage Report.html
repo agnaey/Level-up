@@ -1,0 +1,38 @@
+{% extends 'tl/tlindex.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="/mang_rept_search#about">
+  <table width="390" height="183" border="1"class="table table-dark">
+    <tr>
+        <td height="27" colspan="4"><font color="#00ffff">Date</font>
+        <label>
+        <input type="date" name="textfield"value= "{{ date }}"  required/>
+        <input type="submit" name="Submit" value="Search" class="btn btn-outline-primary" required/>
+      </label></td>
+    </tr>
+    <tr>
+        <td width="101"><font color="#00ffff">Work</font></td>
+        <td width="117"><font color="#00ffff">Report</font></td>
+        <td width="83"><font color="#00ffff">Date</font></td>
+      <td width="61">&nbsp;</td>
+    </tr>
+  {% for i in val  %}
+    <tr>
+      <td height="73">&nbsp;{{ i.WORK.work }}</td>
+      <td><a href="{{ i.profile.url }}" download>{{ i.report }}</a></td>
+      <td>&nbsp;{{ i.date }}</td>
+      <td><div align="center"><a href="dele_mang_rept/{{ i.id }}#about"class="btn btn-outline-danger">Delete</a></div></td>
+    </tr>
+  {% endfor %}
+    <tr>
+      <td height="32" colspan="4" align="center"><label>
+        <div align="center">
+            <div align="center"><a href="add_rept#about"class="btn btn-outline-success"> Add</a>
+          </div>
+      </label></td>
+    </tr>
+  </table>
+</form>
+</body>
+{% endblock %}

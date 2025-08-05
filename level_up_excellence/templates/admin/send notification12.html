@@ -1,0 +1,23 @@
+{% extends 'admin/index.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="/notific2#about">
+  <table width="323" border="1"class="table table-dark">
+    <tr>
+        <td  height="100"><div align="left"><font color="#00ffff">Notification</font></div></td>
+      <td ><label>
+        <input type="text" name="textfield" />
+      </label></td>
+    </tr>
+    <tr align="center">
+      <td  colspan="2"><label>
+        <div align="center">
+          <input type="submit" name="Submit" value="Send" class="btn btn-outline-success" />
+          </div>
+      </label></td>
+    </tr>
+  </table>
+</form>
+</body>
+{% endblock %}

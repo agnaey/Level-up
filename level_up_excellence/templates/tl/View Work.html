@@ -1,0 +1,29 @@
+{% extends 'tl/tlindex.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="/vew_wrk_search#about">
+  <table width="338" height="148" border="1"class="table table-dark">
+    <tr>
+      <td colspan="3">Date
+      <label>
+      <input type="date" name="textfield"value="{{ date }}" />
+      <input type="submit" name="Submit" value="Search" class="btn btn-secondary"/>
+      </label></td>
+    </tr>
+    <tr>
+      <td><div align="center">Work</div></td>
+      <td><div align="center">Date</div></td>
+      <td><div align="center">Status</div></td>
+    </tr>
+       {% for i in val  %}
+    <tr>
+      <td height="72">&nbsp;{{ i.work }}</td>
+      <td>&nbsp;{{ i.date }}</td>
+      <td>&nbsp;{{ i.status }}</td>
+    </tr>
+      {% endfor %}
+  </table>
+</form>
+</body>
+{% endblock %}
